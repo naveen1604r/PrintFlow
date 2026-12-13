@@ -4,6 +4,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ChevronDown } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { productDesigns } from '../data/productDesigns';
+import API_URL from '../api';
 
 // Product details
 const products = {
@@ -255,7 +256,7 @@ function ProductDetails() {
         formData.append('artwork', artwork);
 
         const response = await fetch(
-          'http://localhost:5000/api/orders/upload-artwork',
+          `${API_URL}/api/orders/upload-artwork`,
           {
             method: 'POST',
             body: formData,

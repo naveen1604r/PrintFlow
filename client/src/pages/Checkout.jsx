@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
+import API_URL from '../api';
 
 function Checkout() {
   const { cartItems, cartTotal, clearCart } = useCart();
@@ -74,7 +75,7 @@ function Checkout() {
       };
 
       const response = await fetch(
-        'http://127.0.0.1:5000/api/orders',
+        `${API_URL}/api/orders`,
         {
           method: 'POST',
           headers: {
